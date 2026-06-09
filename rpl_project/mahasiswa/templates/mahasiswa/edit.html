@@ -1,0 +1,21 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<h2>Edit Data Mahasiswa</h2>
+
+<form method="post">
+  {% csrf_token %}
+  
+  NIM: <input type="text" name="nim" value="{{ mahasiswa.nim }}" required><br>
+  Nama: <input type="text" name="nama" value="{{ mahasiswa.nama }}" required><br>
+  Program Studi: <input type="text" name="programstudi" value="{{ mahasiswa.programstudi }}" required><br>
+  Angkatan: <input type="number" name="angkatan" value="{{ mahasiswa.angkatan }}" required><br>
+  
+  <br>
+  <button type="submit" class="btn btn-primary">Update Data</button>
+  
+  <a href="{% url 'daftar_mahasiswa' %}">
+    <button type="button" class="btn btn-secondary">Kembali</button>
+  </a>
+</form>
+{% endblock %}

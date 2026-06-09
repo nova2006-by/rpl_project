@@ -1,0 +1,30 @@
+{% extends 'mahasiswa/base.html' %}
+
+{% block content %}
+<div class="main-content" style="max-width: 400px; margin: 50px auto; text-align: center;">
+    <h2>Login Sistem</h2>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="color: red; margin-bottom: 15px; font-weight: bold;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px; text-align: left;">
+            <label>Username:</label><br>
+            <input type="text" name="username" required style="width: 100%; padding: 8px;">
+        </div>
+        
+        <div style="margin-bottom: 20px; text-align: left;">
+            <label>Password:</label><br>
+            <input type="password" name="password" required style="width: 100%; padding: 8px;">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+</div>
+{% endblock %}

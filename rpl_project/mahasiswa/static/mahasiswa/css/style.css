@@ -1,0 +1,101 @@
+/* =========================================
+   mahasiswa/static/mahasiswa/css/style.css 
+   Tampilan Modern & Bersih
+========================================= */
+
+/* --- Pengaturan Dasar Dasar --- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6; /* Warna latar keabu-abuan agar tidak silau */
+    color: #2c3e50;
+    margin: 0;
+    padding: 30px;
+}
+
+/* --- Container Utama --- */
+.main-content {
+    background-color: #ffffff;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Bayangan lembut */
+}
+
+h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db; /* Garis bawah biru di judul */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* --- Desain Tabel --- */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.95em;
+    border-radius: 8px 8px 0 0; /* Sudut melengkung di bagian atas */
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.03);
+}
+
+.styled-table thead tr {
+    background-color: #3498db; /* Warna biru elegan untuk header */
+    color: #ffffff;
+    text-align: left;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 15px 20px; /* Jarak yang lebih lega */
+    border-bottom: 1px solid #ecf0f1;
+}
+
+/* Efek warna selang-seling */
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #fafbfc;
+}
+
+/* Efek saat didekati mouse */
+.styled-table tbody tr:hover {
+    background-color: #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+/* --- Desain Tombol --- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 4px 2px;
+    text-decoration: none;
+    border-radius: 6px; /* Sudut tombol lebih halus */
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s; /* Efek transisi warna saat hover */
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+.btn-danger:hover {
+    background-color: #c0392b;
+}

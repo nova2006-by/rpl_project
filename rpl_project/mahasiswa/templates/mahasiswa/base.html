@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistem Informasi Mahasiswa{% endblock %}</title>
+    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'mahasiswa/css/style.css' %}?v=5">
+    
+    <style>
+        /* --- DESAIN NAVBAR KHUSUS --- */
+        .navbar {
+            background-color: #2c3e50; /* Warna biru gelap elegan */
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            background-color: #3498db; /* Efek menyala saat disorot */
+        }
+
+        .navbar-menu .logout-btn {
+            background-color: #e74c3c; /* Warna merah untuk logout */
+        }
+
+        .navbar-menu .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .user-greeting {
+            color: #bdc3c7;
+            font-style: italic;
+            margin-right: 15px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'daftar_mahasiswa' %}" class="navbar-brand"> Mahasiswa</a>
+        
+        <div class="navbar-menu">
+            {% if user.is_authenticated %}
+                <span class="user-greeting">Halo, {{ user.username }} 👋</span>
+                <a href="{% url 'daftar_mahasiswa' %}">Data Mahasiswa</a>
+                <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="background-color: #2ecc71;">Login Sistem</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div style="padding: 20px;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
